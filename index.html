@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Academic AI | UHAMKA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <div class="badge">✦ Expert System AI Model (Hybrid Backend)</div>
+      <h1>Smart Academic AI</h1>
+      <p class="subtitle">Sistem prediksi probabilitas kelulusan berbasis Rule-Based Machine Learning sesuai Pedoman Akademik Sistem Informasi UHAMKA.</p>
+    </div>
+    
+    <div class="input-group">
+      <label>Bagaimana Kondisi Emosional / Perasaan Hari Ini?:</label>
+      <select id="input-emosi">
+        <option value="bahagia" selected>😊 Bahagia / Sangat Termotivasi</option>
+        <option value="netral">😐 Biasa Saja / Netral</option>
+        <option value="stres">😰 Stres / Lelah / Jenuh Kuliah</option>
+      </select>
+    </div>
+
+    <div class="input-group">
+      <label>Indeks Prestasi Kumulatif (IPK): <span id="ipk-val" class="val-badge">3.20</span></label>
+      <input type="range" id="input-ipk" min="0" max="4" step="0.01" value="3.20" oninput="updateVal('input-ipk', 'ipk-val')">
+    </div>
+
+    <div class="input-group">
+      <label>Persentase Kehadiran Kuliah (%): <span id="hadir-val" class="val-badge">85%</span></label>
+      <input type="range" id="input-hadir" min="0" max="100" step="1" value="85" oninput="updateVal('input-hadir', 'hadir-val', '%')">
+    </div>
+
+    <div class="input-group">
+      <label>Distribusi Nilai Mata Kuliah Inti (Koding/Data/ERP):</label>
+      <select id="input-nilai">
+        <option value="sempurna">Dominan A, Minimum B (Tidak ada C/D/E)</option>
+        <option value="standar" selected>Bervariasi (Ada nilai C, tapi tidak ada D/E)</option>
+        <option value="buruk">Ada nilai D atau E (Harus mengulang mata kuliah)</option>
+      </select>
+    </div>
+
+    <div class="input-group">
+      <label>Riwayat Status Akademik:</label>
+      <select id="input-status">
+        <option value="aktif" selected>Aktif Terus (Tidak pernah cuti)</option>
+        <option value="cuti">Pernah Cuti / Status Non-Aktif 1-2 Semester</option>
+      </select>
+    </div>
+    
+    <button class="btn" id="btnAnalyze" onclick="predictAcademic()">
+      <i class="fas fa-microchip"></i> Analisis Prediksi Kelulusan
+    </button>
+
+    <div class="result-box" id="resultBox">
+      <div class="label-res" id="resStatus">Status</div>
+      <div class="score-res" id="resScore">0%</div>
+      <div class="score-lbl">Confidence Score (Akurasi Prediksi)</div>
+      <p id="resInsight"></p>
+    </div>
+
+    <div style="margin-top: 40px; padding-top: 25px; border-top: 1px solid rgba(255,255,255,0.08); text-align: center;">
+      <h3 style="font-family: 'Syne', sans-serif; font-size: 1.2rem; margin-bottom: 8px; color: var(--primary);">
+        <i class="fas fa-database"></i> Analisis Data Massal
+      </h3>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">
+        Pilih opsi pemrosesan data mahasiswa secara massal di bawah ini untuk pengujian sistem.
+      </p>
+      
+      <input type="file" id="csvFileInput" accept=".csv" style="display: none;" onchange="processCSV()">
+      
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <button class="btn" style="flex: unset; width: auto; background: rgba(0, 245, 255, 0.1); border: 1px solid var(--primary); color: var(--primary); box-shadow: none;" onclick="loadSampleData()">
+          <i class="fas fa-bolt"></i> Data mahasiswa yang lulus ataupun tidak (diprediksi oleh AI)
+        </button>
+        
+        <button class="btn" style="flex: unset; width: auto; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; box-shadow: none;" onclick="document.getElementById('csvFileInput').click()">
+          <i class="fas fa-file-csv"></i> Upload File .CSV
+        </button>
+      </div>
+    </div>
+
+    <div id="tableContainer" style="margin-top: 25px; width: 100%; overflow-x: auto; display: none; border-radius: 12px; border: 1px solid var(--border-color); background: rgba(0,0,0,0.2);">
+      <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left;">
+        <thead style="background: rgba(0, 245, 255, 0.1); color: var(--primary); border-bottom: 1px solid var(--border-color);">
+          <tr>
+            <th style="padding: 12px 15px;">Nama Mahasiswa</th>
+            <th style="padding: 12px 15px;">IPK</th>
+            <th style="padding: 12px 15px;">Hadir</th>
+            <th style="padding: 12px 15px;">Keputusan AI</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
